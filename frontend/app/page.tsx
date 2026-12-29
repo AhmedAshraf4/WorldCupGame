@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 import { BadgeGrid, type UserBadge } from "@/components/BadgeGrid";
 import { BottomNav } from "@/components/bottomnav";
@@ -736,6 +737,16 @@ export default function HomePage() {
             </button>
           </div>
         </div>
+
+        <Link href="/recap" className="group relative mb-6 flex min-h-32 items-center justify-between gap-4 overflow-hidden rounded-3xl bg-[#d9fd46] p-5 text-[#191b13] transition hover:bg-[#e7ff84] md:px-7">
+          <span aria-hidden="true" className="pointer-events-none absolute -bottom-12 right-4 rotate-[-12deg] text-[12rem] leading-none font-black tracking-[-0.15em] opacity-15 md:right-16">26</span>
+          <div className="relative z-10 min-w-0">
+            <p className="mb-2 text-[11px] font-black uppercase tracking-[0.18em]">Road to 26 · Year in review</p>
+            <h2 className="text-3xl font-black leading-none tracking-tight md:text-4xl">Your 2026 recap.</h2>
+            <p className="mt-2 text-sm font-semibold">The big calls, the bad calls, and everything in between.</p>
+          </div>
+          <span aria-hidden="true" className="relative z-10 grid size-11 shrink-0 place-items-center rounded-full bg-[#191b13] text-2xl font-bold text-[#d9fd46] transition group-hover:translate-x-1">↗</span>
+        </Link>
 
         <div className="mb-6 space-y-2 rounded-3xl border border-white/10 bg-white/5 p-2">
           <div className="grid grid-cols-2 gap-2">

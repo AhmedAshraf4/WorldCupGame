@@ -166,6 +166,7 @@ def get_global_top_profiles(limit: int = 3) -> list[dict]:
         .table("profiles")
         .select("id,display_name,total_points,avatar_id")
         .order("total_points", desc=True)
+        .order("id")
         .limit(limit)
         .execute()
     )

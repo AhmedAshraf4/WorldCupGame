@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { X } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 import { supabase } from "@/lib/supabase/client";
 
@@ -37,6 +38,7 @@ const CONFETTI_COLORS = [
 ];
 
 export function WinnerAnnouncementModal() {
+  const pathname = usePathname();
   const [announcement, setAnnouncement] =
     useState<AnnouncementResponse | null>(null);
   const [isClosed, setIsClosed] = useState(false);
@@ -88,7 +90,7 @@ export function WinnerAnnouncementModal() {
     []
   );
 
-  if (!announcement || isClosed) return null;
+  if (!announcement || isClosed || pathname === "/recap") return null;
 
   const storageKey = `winner-announcement:${announcement.winner_user_ids.join(",")}`;
   const playersByRank = new Map(

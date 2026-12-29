@@ -214,20 +214,17 @@ def build_group_match_prediction_score_events(
             description=description,
         )
 
-def fetch_all(table_name: str) -> list[dict[str, Any]]:
+def fetch_all(table_name: str, order_by: tuple[str, ...] = ()) -> list[dict[str, Any]]:
     logger.warning("Scoring fetch started: table=%s", table_name)
 
     rows: list[dict[str, Any]] = []
     start = 0
 
     while True:
-        result = (
-            supabase
-            .table(table_name)
-            .select("*")
-            .range(start, start + PAGE_SIZE - 1)
-            .execute()
-        )
+        query = supabase.table(table_name).select("*")
+        for column in order_by:
+            query = query.order(column)
+        result = query.range(start, start + PAGE_SIZE - 1).execute()
 
         batch = result.data or []
         rows.extend(batch)

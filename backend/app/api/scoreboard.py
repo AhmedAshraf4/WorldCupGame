@@ -110,6 +110,7 @@ def get_global_scoreboard(
         .table("profiles")
         .select("id,display_name,total_points,avatar_id,selected_badge_key")
         .order("total_points", desc=True)
+        .order("id")
         .limit(100)
         .execute()
     )
