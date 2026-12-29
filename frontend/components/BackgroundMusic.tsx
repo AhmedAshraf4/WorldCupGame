@@ -12,6 +12,12 @@ export function BackgroundMusic() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
+    const shouldPlay = pathname !== "/login" && pathname !== "/recap";
+    if (!shouldPlay) {
+      audioRef.current?.pause();
+      return;
+    }
+
     if (!audioRef.current) {
       const audio = new Audio(MUSIC_SRC);
       audio.loop = false;
@@ -28,21 +34,17 @@ export function BackgroundMusic() {
     }
 
     const audio = audioRef.current;
-    const shouldPlay = pathname !== "/login";
-    let removedUnlockListeners = false;
+    let active = true;
 
     function removeUnlockListeners() {
-      if (removedUnlockListeners) return;
-
       document.removeEventListener("pointerdown", unlockAudio, true);
       document.removeEventListener("touchstart", unlockAudio, true);
       document.removeEventListener("click", unlockAudio, true);
       document.removeEventListener("keydown", unlockAudio, true);
-      removedUnlockListeners = true;
     }
 
     async function tryPlay() {
-      if (!shouldPlay) return;
+      if (!active) return;
 
       try {
         if (
@@ -54,6 +56,7 @@ export function BackgroundMusic() {
         await audio.play();
         removeUnlockListeners();
       } catch {
+        if (!active) return;
         document.addEventListener("pointerdown", unlockAudio, true);
         document.addEventListener("touchstart", unlockAudio, true);
         document.addEventListener("click", unlockAudio, true);
@@ -65,14 +68,12 @@ export function BackgroundMusic() {
       void tryPlay();
     }
 
-    if (!shouldPlay) {
-      audio.pause();
-      return removeUnlockListeners;
-    }
-
     void tryPlay();
 
-    return removeUnlockListeners;
+    return () => {
+      active = false;
+      removeUnlockListeners();
+    };
   }, [pathname]);
 
   return null;

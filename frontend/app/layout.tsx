@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { BackgroundMusic } from "@/components/BackgroundMusic";
 import { FetchRetryProvider } from "@/components/FetchRetryProvider";
-import { WinnerAnnouncementModal } from "@/components/WinnerAnnouncementModal";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -34,7 +33,6 @@ export default function RootLayout({
         <FetchRetryProvider>
           <BackgroundMusic />
           {children}
-          <WinnerAnnouncementModal />
         </FetchRetryProvider>
       </body>
     </html>

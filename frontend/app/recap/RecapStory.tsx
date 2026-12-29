@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import type { UserBadge } from "@/components/BadgeGrid";
+import { RecapMusic } from "./RecapMusic";
 import styles from "./recap.module.css";
 
 type Player = { id: string; name: string; points: number; rank: number };
@@ -680,6 +681,7 @@ export function RecapStory({ data }: { data: RecapData }) {
   const [position, setPosition] = useState({ index: 0, elapsed: 0 });
   const [playOverride, setPlayOverride] = useState<boolean | null>(null);
   const [holding, setHolding] = useState(false);
+  const [replayCount, setReplayCount] = useState(0);
   const pointer = useRef<{ x: number; y: number; time: number } | null>(null);
   const reduced = useSyncExternalStore(
     subscribeMotion,
@@ -797,6 +799,7 @@ export function RecapStory({ data }: { data: RecapData }) {
   function replay() {
     setPosition({ index: 0, elapsed: 0 });
     setPlayOverride(null);
+    setReplayCount((count) => count + 1);
   }
 
   return (
@@ -830,6 +833,7 @@ export function RecapStory({ data }: { data: RecapData }) {
               ROAD TO <b>26</b>
             </span>
             <div>
+              <RecapMusic replayCount={replayCount} />
               <button
                 type="button"
                 aria-label={playing ? "Pause recap" : "Play recap"}
